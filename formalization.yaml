@@ -1,0 +1,74 @@
+version: v0.4
+project:
+  name: A lower bound of 1.048048 for the planar unit-distance exponent
+  description: >-
+    Let u(n) be the largest number of unordered pairs at Euclidean distance
+    one among n distinct points in the plane. There is a sequence of finite
+    sets of sizes n tending to infinity for which the count divided by
+    n raised to 1048048/1000000 tends to infinity. Thus the limsup of
+    log u(n) / log n is at least 1.048048. The proof uses a degree-18
+    number field and two dyadic local constructions. It has no additional
+    hypotheses and concerns a sequence of sizes.
+  authors: [spiderduckpig]
+  responsible_maintainers: [spiderduckpig]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: [52C10, 11R37]
+sources:
+  - title: A planar unit-distance exponent of 1.04482417
+    authors: [spiderduckpig]
+    id: https://github.com/spiderduckpig/planar-unit-distances/tree/ebe024885fc9738ee557f8dbb6fa5f9f7f8aab85
+    type: other
+    relationship: adapts
+    note: >-
+      The earlier Lean proof uses an octic base. We retain its statement
+      convention and reuse parts of its arithmetic, geometric and analytic
+      development. The base, the simultaneous local construction, the
+      global growth calculation and the final estimates change here.
+  - title: An Exponent of 1.043 for the Unit Distance Problem
+    authors: [Eric Naslund]
+    id: https://hexagonmath.org/2610.00016v2
+    type: paper
+    relationship: adapts
+    note: >-
+      The tower method and local cycle estimates build on Naslund's work.
+      We use the accompanying Lean infrastructure. The theorem stated here
+      is a further lower bound.
+  - title: Constructions and explicit power savings for point–unit-circle incidences
+    authors: [Yuda Chen, Yifei Wang]
+    id: https://hexagonmath.org/2611.00452v1
+    type: paper
+    relationship: adapts
+    note: >-
+      The planar transfer uses the weighted counting method of Section 5.
+      Theorem 1.2 and Corollary 1.5 give the earlier sequence bound of
+      1.0431722305539701.
+  - title: Critical-line result for Dedekind zeta functions
+    authors: [OpenAI]
+    id: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean
+    type: other
+    relationship: adapts
+    note: >-
+      BinaryTower.CriticalLine instantiates the port of the Lean proof in
+      openai/math and translates its conclusion to the zeta functions in
+      the explicit formula. The critical-line statement is proved within
+      the import graph.
+related_formalizations:
+  - id: PALOMAR-2026-10-01-000018
+    relationship: builds-on
+    note: >-
+      Naslund's version 2 formalizes a conditional result at 1.04315.
+      This proof reuses its infrastructure, discharges the analytic inputs
+      and gives a different sequence bound with no extra assumptions.
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        This was a human-AI collaboration.
+review:
+  status: machine-checked
+  notes: >-
+    Lean verification includes an explicit statement check and a transitive
+    axiom audit. The README explains the counting convention, the comparison
+    with earlier results and how to reproduce the checks.
